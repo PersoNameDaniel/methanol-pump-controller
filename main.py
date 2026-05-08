@@ -30,4 +30,4 @@ while True:
     else:
         next_tick = ticks()
         
-    get_debug()
+    get_debug(remaining)

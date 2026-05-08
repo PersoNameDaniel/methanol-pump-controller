@@ -17,7 +17,7 @@ analogPin = machine.ADC(26)
 def read_tps():
 	"""Read ADC once and return integer 0-100 mapped from 0..3.3V."""
 	rawVoltage = analogPin.read_u16()  # 0..65535
-	throttlePercent = int((rawVoltage * 100) / 65535)
+	throttlePercent = (rawVoltage * 100) / 65535
 	if throttlePercent < 0:
 		throttlePercent = 0
 	elif throttlePercent > 100:
