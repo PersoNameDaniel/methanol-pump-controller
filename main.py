@@ -1,0 +1,33 @@
+from utime import sleep_ms as sleep, ticks_ms as ticks, ticks_add, ticks_diff
+
+from readTankLevel import read_tank_level
+from readTPS import read_tps
+from tankLevelTooLow import tank_level_too_low
+from runPump import set_pump_duty, stop_pump
+from picoDebug import get_debug
+
+
+last_tps = 0
+period = 10
+next_tick = ticks()
+
+while True:
+    if not read_tank_level():
+        stop_pump()
+        tank_level_too_low()
+        break
+    
+    tps = read_tps()
+    if tps != last_tps:
+        set_pump_duty(tps)
+        last_tps = tps
+    
+    next_tick = ticks_add(next_tick, period)
+    remaining = ticks_diff(next_tick, ticks())
+
+    if remaining > 0:
+        sleep(remaining)
+    else:
+        next_tick = ticks()
+        
+    get_debug()
