@@ -4,8 +4,9 @@ Track main loop cycle rate and print cycles per second.
 """
 
 from utime import ticks_ms as ticks
-from machine import freq, ADC
+from machine import ADC
 from runPump import get_pump_duty
+from readTPS import read_tps
 
 
 DEBUG_INTERVAL_MS = 500
@@ -23,6 +24,7 @@ def get_debug(cycle_timing_ms=None):
 	if elapsed >= DEBUG_INTERVAL_MS:
 		cycles_per_second = (_cycle_count * 1000) / elapsed
 		print(f"Cycles per second: {cycles_per_second:.1f}")
+		print(f"TPS: {read_tps():.1f}%")
 		print(f"Pump duty: {get_pump_duty():.1f}%")
 		if cycle_timing_ms is not None:
 			if cycle_timing_ms > 0:

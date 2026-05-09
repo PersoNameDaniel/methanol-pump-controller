@@ -5,6 +5,7 @@ from readTPS import read_tps
 from tankLevelTooLow import tank_level_too_low
 from runPump import set_pump_duty, stop_pump
 from picoDebug import get_debug
+from iat import iat_low_temp
 
 
 last_tps = 0
@@ -20,6 +21,7 @@ while True:
     tps = read_tps()
     if tps != last_tps:
         set_pump_duty(tps)
+        iat_low_temp(tps)
         last_tps = tps
     
     next_tick = ticks_add(next_tick, period)
