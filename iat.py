@@ -9,14 +9,15 @@ so it is not pulled to ground.
 
 from machine import Pin
 
-# GPIO used to pull to ground when TPS is high
-IAT_PIN_NUM = 3
+from hardware import PIN_IAT
+
+
 # TPS threshold matching system behavior
 IAT_TPS_START = 95.0
 IAT_TPS_STOP = 90.0
 
-# Internal state
-_pin = Pin(IAT_PIN_NUM, Pin.IN)
+# GPIO used to pull to ground when TPS is high
+_pin = Pin(PIN_IAT, Pin.IN)
 _is_pulled = False
 
 

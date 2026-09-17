@@ -8,9 +8,11 @@ pull-up resistor. A grounded input means empty; a high input means not empty.
 
 import machine
 
+from hardware import PIN_TANK_LEVEL
 
-# GP22 is used as a digital input with an internal pull-up.
-tankLevelPin = machine.Pin(22, machine.Pin.IN, machine.Pin.PULL_UP)
+
+# GPIO is used as a digital input with an internal pull-up.
+tankLevelPin = machine.Pin(PIN_TANK_LEVEL, machine.Pin.IN, machine.Pin.PULL_UP)
 
 
 def read_tank_level():

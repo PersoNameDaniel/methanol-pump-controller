@@ -6,8 +6,8 @@ Pump PWM control.
 from machine import Pin, PWM
 from utime import ticks_ms as ticks
 
+from hardware import PIN_PUMP_PWM
 
-PUMP_PWM_PIN = 2
 PUMP_PWM_FREQUENCY = 500
 PRIME_DURATION_MS = 100
 MIN_DUTY_PERCENT = 20.0
@@ -16,7 +16,7 @@ TPS_START_PERCENT = 55.0
 TPS_STOP_PERCENT = 45.0
 TPS_MAX_PERCENT = 90.0
 
-pump_pwm = PWM(Pin(PUMP_PWM_PIN))
+pump_pwm = PWM(Pin(PIN_PUMP_PWM))
 pump_pwm.freq(PUMP_PWM_FREQUENCY)
 _current_duty_percent = 0.0
 _priming = False

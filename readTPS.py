@@ -9,9 +9,9 @@ Usage:
 """
 
 import machine
+from hardware import PIN_TPS
 
-# GP26 is ADC0 on the RP2040
-analogPin = machine.ADC(26)
+analogPin = machine.ADC(PIN_TPS)
 
 
 def read_tps():
