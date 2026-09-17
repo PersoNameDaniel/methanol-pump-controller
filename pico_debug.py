@@ -1,12 +1,12 @@
-"""picoDebug.py
+"""pico_debug.py
 
 Track main loop cycle rate and print cycles per second.
 """
 
 from utime import ticks_ms as ticks
 from machine import ADC
-from runPump import get_pump_duty
-from readTPS import read_tps
+from run_pump import get_pump_duty
+from read_tps import read_tps
 
 
 DEBUG_INTERVAL_MS = 500

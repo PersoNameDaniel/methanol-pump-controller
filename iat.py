@@ -37,11 +37,11 @@ def iat_low_temp(tps):
     # Turn on (pull low) when TPS >= start threshold
     if value >= IAT_TPS_START:
         if not _is_pulled:
-            _pin = Pin(IAT_PIN_NUM, Pin.OUT)
+            _pin = Pin(PIN_IAT, Pin.OUT)
             _pin.value(0)
             _is_pulled = True
     # Turn off (release) when TPS < stop threshold
     elif value < IAT_TPS_STOP:
         if _is_pulled:
-            _pin = Pin(IAT_PIN_NUM, Pin.IN)
+            _pin = Pin(PIN_IAT, Pin.IN)
             _is_pulled = False

@@ -1,10 +1,10 @@
 from utime import sleep_ms as sleep, ticks_ms as ticks, ticks_add, ticks_diff
 
-from readTankLevel import read_tank_level
-from readTPS import read_tps
-from tankLevelTooLow import tank_level_too_low
-from runPump import set_pump_duty, stop_pump
-from picoDebug import get_debug
+from read_tank_level import read_tank_level
+from read_tps import read_tps
+from tank_level_too_low import tank_level_too_low
+from run_pump import set_pump_duty, stop_pump
+from pico_debug import get_debug
 from iat import iat_low_temp
 
 

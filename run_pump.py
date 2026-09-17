@@ -1,4 +1,4 @@
-"""runPump.py
+"""run_pump.py
 
 Pump PWM control.
 """
