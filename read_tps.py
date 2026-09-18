@@ -22,7 +22,7 @@ class TpsController:
     def read_tps(self):
         """Read ADC once and return integer 0-100 mapped from 0..3.3V."""
         raw_voltage = self._analog_pin.read_u16()  # 0..65535
-        throttle_percent = (raw_voltage * 100) / 65535
+        throttle_percent = (raw_voltage * 100) // 65535
         if throttle_percent < 0:
             throttle_percent = 0
         elif throttle_percent > 100:
