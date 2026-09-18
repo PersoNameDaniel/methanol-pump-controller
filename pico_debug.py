@@ -3,7 +3,7 @@
 Track main loop cycle rate and print cycles per second.
 """
 
-from utime import ticks_ms as ticks
+from utime import ticks_diff, ticks_ms as ticks
 from machine import ADC
 
 
@@ -23,7 +23,7 @@ class DebugController:
     def get_debug(self, cycle_timing_ms=None):
         """Count one cycle; print cycles per second every 500 ms."""
         self._cycle_count += 1
-        elapsed = ticks() - self._start_time
+        elapsed = ticks_diff(ticks(), self._start_time)
 
         if elapsed >= DEBUG_INTERVAL_MS:
             cycles_per_second = (self._cycle_count * 1000) / elapsed

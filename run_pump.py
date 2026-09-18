@@ -4,7 +4,7 @@ Pump PWM control.
 """
 
 from machine import Pin, PWM
-from utime import ticks_ms as ticks
+from utime import ticks_diff, ticks_ms as ticks
 
 PUMP_PWM_FREQUENCY = 500
 PRIME_DURATION_MS = 100
@@ -56,7 +56,7 @@ class PumpController:
 
         # Handle priming phase
         if self._priming:
-            elapsed = ticks() - self._prime_start_time
+            elapsed = ticks_diff(ticks(), self._prime_start_time)
             if elapsed >= PRIME_DURATION_MS:
                 self._priming = False
                 # After priming, apply normal control
