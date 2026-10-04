@@ -10,6 +10,9 @@
         "~/.micropico-stubs/included"
     ],
     "python.analysis.extraPaths": [
-        "~/.micropico-stubs/included"
-    ]
+        "/home/daniel/Documents/github/methanol-pump-controller/.venv/lib/python3.14/site-packages",
+        "/home/daniel/Documents/github/methanol-pump-controller/firmware"
+    ],
+    "python.defaultInterpreterPath": "/home/daniel/Documents/github/methanol-pump-controller/.venv/bin/python",
+    "python.analysis.stubPath": "/home/daniel/Documents/github/methanol-pump-controller/.venv/lib/python3.14/site-packages"
 }
