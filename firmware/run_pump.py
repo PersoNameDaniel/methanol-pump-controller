@@ -16,9 +16,9 @@ TPS_MAX_PERCENT = 90.0
 
 
 class PumpController:
-    """Control a methanol pump PWM output."""
+    """Control a methanol pump PWM output and solenoid."""
 
-    def __init__(self, pwm_pin):
+    def __init__(self, pwm_pin, solenoid_pin):
         self.pwm_pin = pwm_pin
         self.pump_pwm = PWM(Pin(self.pwm_pin))
         self.pump_pwm.freq(PUMP_PWM_FREQUENCY)
@@ -26,6 +26,9 @@ class PumpController:
         self._priming = False
         self._prime_start_time = 0
         self._pump_running = False
+        
+        self.solenoid = Pin(solenoid_pin, Pin.OUT)
+        self.solenoid.value(0)
 
     def update_duty(self, tps):
         """Set pump PWM duty cycle.
@@ -72,12 +75,20 @@ class PumpController:
         self._current_duty_percent = float(desired_duty)
         self.pump_pwm.duty_u16(int((self._current_duty_percent * 65535) / 100))
 
+        # Update solenoid state: closed (0) when priming or pump off, open (1) when running normally
+        if self._pump_running and not self._priming:
+            self.solenoid.value(1)
+        else:
+            self.solenoid.value(0)
+
     def stop(self):
-        """Turn off the pump PWM."""
+        """Turn off the pump PWM and close solenoid."""
         self._current_duty_percent = 0.0
+        self._pump_running = False
+        self._priming = False
         self.pump_pwm.duty_u16(0)
+        self.solenoid.value(0)
 
     def get_duty(self):
         """Return the last duty cycle set for the pump."""
         return self._current_duty_percent
-

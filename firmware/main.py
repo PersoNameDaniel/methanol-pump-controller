@@ -1,6 +1,6 @@
 from utime import sleep_ms as sleep, ticks_ms as ticks, ticks_add, ticks_diff
 
-from hardware import PIN_IAT, PIN_INDICATOR, PIN_PUMP_PWM, PIN_TANK_LEVEL, PIN_TPS
+from hardware import PIN_IAT, PIN_INDICATOR, PIN_PUMP_PWM, PIN_SOLENOID, PIN_TANK_LEVEL, PIN_TPS
 from iat import IatController
 from pico_debug import DebugController
 from read_tank_level import TankLevelController
@@ -16,7 +16,7 @@ class MainController:
         self.last_tps = 0
         self.period = period
         self.next_tick = ticks()
-        self.pump_controller = PumpDriver(PIN_PUMP_PWM)
+        self.pump_controller = PumpDriver(PIN_PUMP_PWM, PIN_SOLENOID)
         self.tank_level_controller = TankLevelController(PIN_TANK_LEVEL)
         self.tps_controller = TpsController(PIN_TPS)
         self.indicator_controller = TankLevelIndicatorController(PIN_INDICATOR)
