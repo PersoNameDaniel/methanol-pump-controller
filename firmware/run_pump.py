@@ -92,3 +92,7 @@ class PumpController:
     def get_duty(self):
         """Return the last duty cycle set for the pump."""
         return self._current_duty_percent
+
+    def is_solenoid_open(self):
+        """Return True if the solenoid is currently open."""
+        return bool(self.solenoid.value())
